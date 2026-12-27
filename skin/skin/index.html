@@ -6,17 +6,17 @@
 <title>SKIN · No.01 MH500 — 裝進二十六歲的暑假</title>
 <meta name="description" content="SKIN 第一集：一顆 38 升的黃色背包，與二十六歲的朝聖之路。">
 <meta property="og:title" content="SKIN No.01 · 裝進二十六歲的暑假">
-<meta property="og:image" content="img/spread-1.jpg">
+<meta property="og:image" content="img/og-cover.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="scroller" id="scroller" tabindex="0" aria-label="SKIN No.01，左右捲動閱讀">
   <h1 class="sr">裝進二十六歲的暑假</h1>
-  <img src="img/spread-1.jpg" width="1440" height="2048" alt="封面：黃色背包 MH500 的特寫，與一張去背的背包貼紙" data-snap>
-  <img src="img/spread-2.jpg" width="1442" height="2048" alt="金雀花盛開的朝聖之路，背著背包的背影" loading="lazy" data-snap>
-  <img src="img/spread-3.jpg" width="1440" height="2048" alt="沿路的三張照片：旅人、Sahagún 公路路標、蜿蜒的山路" loading="lazy" data-snap>
-  <img src="img/spread-4.jpg" width="1554" height="2048" alt="天空與山脈，一個坐在草坡上的人" loading="lazy" data-snap>
-  <img src="img/spread-5.jpg" width="1326" height="2048" alt="旅途片段拼貼：街景、教堂、冰淇淋、餐點、夜景、羅馬競技場" loading="lazy" data-snap>
+  <div class="strip" id="strip">
+    <img src="img/strip.jpg" width="7202" height="2048" alt="SKIN No.01 全頁：黃色背包 MH500、金雀花朝聖之路、Sahagún 路標、山景與旅途照片拼貼" decoding="async">
+    <!-- 跨頁起點（鍵盤翻頁用）：1440 / 2882 / 4322 / 5876 ÷ 7202 -->
+    <i class="pg" style="left:0"></i><i class="pg" style="left:19.995%"></i><i class="pg" style="left:40.019%"></i><i class="pg" style="left:60.011%"></i><i class="pg" style="left:81.588%"></i>
+  </div>
 
   <!-- 純文字版（給搜尋引擎與螢幕閱讀器） -->
   <article class="sr">
@@ -39,14 +39,6 @@
 </main>
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="hint" id="hint" aria-hidden="true">SCROLL →</div>
-<div class="tools" role="toolbar" aria-label="檢視工具">
-  <button id="zout" type="button" aria-label="縮小" title="縮小（-）">−</button>
-  <button id="zval" type="button" aria-label="恢復 100%" title="恢復 100%（0）">100%</button>
-  <button id="zin" type="button" aria-label="放大" title="放大（+ 或 Ctrl＋滾輪）">＋</button>
-  <button id="loupe" type="button" aria-pressed="false" aria-label="放大鏡" title="放大鏡（M）">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-  </button>
-</div>
 <div class="lens" id="lens" aria-hidden="true"></div>
 <script src="script.js"></script>
 </body>
