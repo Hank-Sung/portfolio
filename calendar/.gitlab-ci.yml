@@ -1,0 +1,43 @@
+# GitLab CI/CD 配置文件
+# 用於自動構建和部署 Vite React 應用
+
+stages:
+  - build
+  - deploy
+
+# 構建階段
+build:
+  stage: build
+  image: node:18-alpine
+  cache:
+    paths:
+      - node_modules/
+  before_script:
+    - npm ci
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  only:
+    - main
+    - master
+    - develop
+
+# 部署到 GitLab Pages（可選）
+pages:
+  stage: deploy
+  image: alpine:latest
+  dependencies:
+    - build
+  script:
+    - echo "部署到 GitLab Pages"
+    - cp -r dist/* public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
+    - master
+

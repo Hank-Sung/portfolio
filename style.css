@@ -1,0 +1,21 @@
+html,body{margin:0;height:100%;background:#ad1519;overflow:hidden}
+.scroller{position:fixed;inset:0;display:flex;overflow:auto;align-items:flex-start;--z:1;
+  scrollbar-width:none;outline:none;overscroll-behavior-x:contain}
+.scroller::-webkit-scrollbar{display:none}
+.strip{position:relative;flex:none;height:calc(100vh*var(--z));aspect-ratio:7202/2048}
+@supports (height:100dvh){.strip{height:calc(100dvh*var(--z))}}
+.strip>img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.pg{position:absolute;top:0;width:1px;height:1px;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.progress{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.15);z-index:5}
+.progress b{display:block;height:100%;width:0;background:#fabd00}
+.hint{position:fixed;right:20px;bottom:18px;z-index:5;font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;color:#fff;mix-blend-mode:difference;transition:opacity .4s}
+.hint.gone{opacity:0}
+@media (prefers-reduced-motion:no-preference){.hint{animation:nudge 1.6s ease-in-out infinite}}
+@keyframes nudge{50%{transform:translateX(6px)}}
+
+.lens{position:fixed;z-index:7;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;display:none;
+  border:3px solid #fff;box-shadow:0 6px 24px rgba(0,0,0,.45);background-repeat:no-repeat;background-color:#222}
+.scroller.loupe,.scroller.loupe img{cursor:none}
+.scroller.pan,.scroller.pan img{cursor:grab}
+.scroller.panning,.scroller.panning img{cursor:grabbing}
